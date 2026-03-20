@@ -1,0 +1,174 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Orange primary ~#F36E32 */
+    --primary: 0.65 0.18 38;
+    --primary-foreground: 0.99 0 0;
+
+    /* Light orange secondary ~#FEF0EA */
+    --secondary: 0.96 0.025 38;
+    --secondary-foreground: 0.65 0.18 38;
+
+    /* White background */
+    --background: 1 0 0;
+    --foreground: 0.2 0.015 255;
+
+    /* Card */
+    --card: 1 0 0;
+    --card-foreground: 0.2 0.015 255;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.2 0.015 255;
+
+    /* Muted ~ #F8FAFC */
+    --muted: 0.985 0.005 255;
+    --muted-foreground: 0.45 0.015 255;
+
+    /* Accent - pale orange ~#FEF0EA */
+    --accent: 0.96 0.025 38;
+    --accent-foreground: 0.65 0.18 38;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border ~#E5E7EB */
+    --border: 0.92 0.005 255;
+    --input: 0.92 0.005 255;
+    --ring: 0.65 0.18 38;
+
+    /* Charts */
+    --chart-1: 0.65 0.18 38;
+    --chart-2: 0.58 0.18 38;
+    --chart-3: 0.28 0.04 237;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.65 0.18 38;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.96 0.025 38;
+    --sidebar-accent-foreground: 0.65 0.18 38;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.65 0.18 38;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
+
+@layer utilities {
+  /* Dot grid pattern for hero background */
+  .bg-dot-pattern {
+    background-image: radial-gradient(
+      circle,
+      oklch(0.65 0.18 38 / 0.12) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  /* Hero warm gradient */
+  .bg-hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.97 0.03 38) 0%,
+      oklch(0.995 0.006 38) 60%,
+      oklch(0.98 0.015 200) 100%
+    );
+  }
+
+  /* Shimmer animation for badge */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(1 0 0 / 0.5) 50%,
+      transparent 100%
+    );
+    animation: shimmer-sweep 2.5s ease-in-out infinite;
+    border-radius: inherit;
+  }
+
+  /* Testimonials section gradient */
+  .bg-testimonials-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.97 0.025 38) 0%,
+      oklch(0.94 0.04 38) 100%
+    );
+  }
+
+  /* Stats section pattern overlay */
+  .bg-stats-overlay {
+    background-image: radial-gradient(
+      circle,
+      oklch(1 0 0 / 0.06) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+
+  /* Wave divider */
+  .section-wave-top {
+    position: relative;
+  }
+  .section-wave-top::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(0.65 0.18 38 / 0.3) 50%,
+      transparent 100%
+    );
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    left: -100%;
+  }
+  60% {
+    left: 150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
